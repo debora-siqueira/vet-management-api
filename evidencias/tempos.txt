@@ -1,0 +1,8 @@
+﻿CT09 - tempos p95 medidos localmente
+Data da medicao: 2026-11-26 23:53:55 -03:00
+Banco: SQLite em memoria; 20 requisicoes por medicao; percentil calculado pelo metodo nearest-rank.
+Ambiente: pytest/performance tests do repositorio; nenhum site publicado acessado.
+
+CT09 agendamento p95: 0.002497s (limite 2.000000s)
+CT09 historico p95: 0.004833s (limite 3.000000s)
+CT09 busca p95: 0.004631s (limite 2.000000s)

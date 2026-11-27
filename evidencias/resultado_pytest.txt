@@ -1,0 +1,66 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.15.0, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\debor\OneDrive\Documentos\vet-management-api\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\debor\OneDrive\Documentos\vet-management-api
+configfile: pytest.ini
+testpaths: tests
+collecting ... collected 38 items
+
+tests/test_performance.py::test_rnf01_booking_confirmation_p95_under_two_seconds PASSED [  2%]
+tests/test_performance.py::test_rnf05_history_p95_under_three_seconds PASSED [  5%]
+tests/test_performance.py::test_rnf14_search_p95_under_two_seconds PASSED [  7%]
+tests/test_requirements.py::test_ct01_all_routes_require_authentication PASSED [ 10%]
+tests/test_requirements.py::test_ct01_login_rejects_bad_credentials_and_uses_ten_minute_session PASSED [ 13%]
+tests/test_requirements.py::test_ct01_inactive_user_cannot_login PASSED  [ 15%]
+tests/test_requirements.py::test_ct02_password_is_stored_only_as_hash PASSED [ 18%]
+tests/test_requirements.py::test_ct03_admin_creates_users_with_password_policy_and_crmv PASSED [ 21%]
+tests/test_requirements.py::test_ct03_user_can_edit_own_profile_and_change_password PASSED [ 23%]
+tests/test_requirements.py::test_ct03_admin_can_edit_and_deactivate_accounts_with_history PASSED [ 26%]
+tests/test_requirements.py::test_ct03_only_admin_manages_user_accounts[administrador-200] PASSED [ 28%]
+tests/test_requirements.py::test_ct03_only_admin_manages_user_accounts[atendente-302] PASSED [ 31%]
+tests/test_requirements.py::test_ct03_only_admin_manages_user_accounts[veterinario-302] PASSED [ 34%]
+tests/test_requirements.py::test_ct04_tutor_cpf_must_be_valid_and_unique PASSED [ 36%]
+tests/test_requirements.py::test_ct04_pet_is_linked_to_one_tutor_and_can_be_edited PASSED [ 39%]
+tests/test_requirements.py::test_ct04_tutor_can_be_edited_without_changing_cpf PASSED [ 42%]
+tests/test_requirements.py::test_ct05_deleting_records_with_history_inactivates_and_preserves_them PASSED [ 44%]
+tests/test_requirements.py::test_ct05_deleting_tutor_removes_pets_without_history_only XFAIL [ 47%]
+tests/test_requirements.py::test_ct05_deleting_records_without_history_removes_tutor_and_pet PASSED [ 50%]
+tests/test_requirements.py::test_ct05_deleting_pet_preserves_or_removes_it_based_on_history PASSED [ 52%]
+tests/test_requirements.py::test_ct06_database_prevents_duplicate_vet_slots_but_allows_cancelled_slot PASSED [ 55%]
+tests/test_requirements.py::test_ct06_booking_requires_pet_and_vet_and_rejects_past_or_closed_hours PASSED [ 57%]
+tests/test_requirements.py::test_ct06_schedule_conflict_suggests_next_slot_and_preserves_form PASSED [ 60%]
+tests/test_requirements.py::test_ct06_cancel_and_reschedule_release_the_old_slot PASSED [ 63%]
+tests/test_requirements.py::test_ct07_veterinarian_saves_record_and_sees_allergies_and_history PASSED [ 65%]
+tests/test_requirements.py::test_ct07_record_requires_mandatory_fields PASSED [ 68%]
+tests/test_requirements.py::test_ct07_only_vets_can_read_records_and_history[administrador-302] PASSED [ 71%]
+tests/test_requirements.py::test_ct07_only_vets_can_read_records_and_history[atendente-302] PASSED [ 73%]
+tests/test_requirements.py::test_ct07_only_vets_can_read_records_and_history[veterinario-200] PASSED [ 76%]
+tests/test_requirements.py::test_ct07_only_responsible_vet_can_read_or_edit_record PASSED [ 78%]
+tests/test_requirements.py::test_ct07_expired_login_preserves_and_restores_record_draft PASSED [ 81%]
+tests/test_requirements.py::test_ct08_search_and_dashboard_show_expected_records PASSED [ 84%]
+tests/test_requirements.py::test_ct08_admin_can_see_and_reactivate_inactive_records PASSED [ 86%]
+tests/test_requirements.py::test_permission_matrix_limits_write_forms_and_routes[administrador-False] PASSED [ 89%]
+tests/test_requirements.py::test_permission_matrix_limits_write_forms_and_routes[atendente-True] PASSED [ 92%]
+tests/test_requirements.py::test_permission_matrix_limits_write_forms_and_routes[veterinario-False] PASSED [ 94%]
+tests/test_requirements.py::test_ct09_occupied_slots_are_returned_separately_from_cancelled_slots PASSED [ 97%]
+tests/test_requirements.py::test_attendant_cannot_view_inactive_records_or_reactivate_them PASSED [100%]
+
+============================== warnings summary ===============================
+tests/test_requirements.py::test_ct07_expired_login_preserves_and_restores_record_draft
+  C:\Users\debor\OneDrive\Documentos\vet-management-api\app.py:142: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    agora = datetime.utcnow()
+
+tests/test_requirements.py::test_ct07_expired_login_preserves_and_restores_record_draft
+  C:\Users\debor\OneDrive\Documentos\vet-management-api\tests\test_requirements.py:627: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    assert timedelta(minutes=29) < draft.expira_em - datetime.utcnow() <= timedelta(
+
+tests/test_requirements.py::test_ct07_expired_login_preserves_and_restores_record_draft
+  C:\Users\debor\OneDrive\Documentos\vet-management-api\app.py:184: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    if rascunho and rascunho.expira_em > datetime.utcnow():
+
+tests/test_requirements.py::test_ct07_expired_login_preserves_and_restores_record_draft
+  C:\Users\debor\OneDrive\Documentos\vet-management-api\app.py:697: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    if rascunho and rascunho.expira_em > datetime.utcnow():
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================= 37 passed, 1 xfailed, 4 warnings in 16.00s ==================
