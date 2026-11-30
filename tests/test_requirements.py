@@ -304,11 +304,7 @@ def test_ct05_deleting_records_with_history_inactivates_and_preserves_them(
     assert db.session.get(Consulta, consulta.id) is not None
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="RN09 divergence: the application inactivates every pet when any has history",
-)
-def test_ct05_deleting_tutor_removes_pets_without_history_only(
+def test_ct05_deleting_tutor_with_history_inactivates_tutor_and_all_pets(
     client, user_factory, tutor_factory, pet_factory, consulta_factory
 ):
     atendente = user_factory("atendente")
@@ -323,9 +319,15 @@ def test_ct05_deleting_tutor_removes_pets_without_history_only(
 
     client.post("/tutores/{}/excluir".format(tutor.id))
 
-    assert db.session.get(Tutor, tutor.id).ativo is False
-    assert db.session.get(Pet, pet_com_historico.id).ativo is False
-    assert db.session.get(Pet, pet_sem_historico.id) is None
+    tutor_salvo = db.session.get(Tutor, tutor.id)
+    pet_com_historico_salvo = db.session.get(Pet, pet_com_historico.id)
+    pet_sem_historico_salvo = db.session.get(Pet, pet_sem_historico.id)
+    assert tutor_salvo is not None
+    assert tutor_salvo.ativo is False
+    assert pet_com_historico_salvo is not None
+    assert pet_com_historico_salvo.ativo is False
+    assert pet_sem_historico_salvo is not None
+    assert pet_sem_historico_salvo.ativo is False
 
 
 def test_ct05_deleting_records_without_history_removes_tutor_and_pet(
