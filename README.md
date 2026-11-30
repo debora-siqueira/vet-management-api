@@ -86,5 +86,7 @@ python -m pytest -v
 ```
 
 Os testes usam um banco SQLite em memória e dados/usuários criados pelas
-fixtures. Não acessam o site publicado nem usam dados reais. O `xfail` atual em
-CT05 registra a divergência RN09 descrita em `evidencias/tabela_testes.tex`.
+fixtures. Não acessam o site publicado nem usam dados reais. A suíte cobre a
+inativação do tutor e de todos os seus pets quando há consultas vinculadas, e a
+exclusão física do tutor e dos pets quando não há consultas. A execução atual
+tem 38 testes aprovados e nenhum `xfail`.

@@ -2,7 +2,7 @@ CT01 & Autenticação, rotas protegidas e expiração & Login inválido negado; 
 CT02 & Armazenamento de senha & Banco armazena somente hash, nunca senha em texto puro & Passou: hash distinto da senha e verificação de senha confirmados & RNF13 \\
 CT03 & Gestão de usuários e perfil próprio & Administrador cria/edita/inativa contas; usuário altera perfil e senha; política mínima de senha & Passou: operações e permissões verificadas & RF02 \\
 CT04 & Tutores e pets & Cadastro/edição, vínculo pet-tutor e CPF válido e único & Passou: CPF inválido/duplicado rejeitado; edição e vínculo verificados & RF03, RN04, RN08, RE01 \\
-CT05 & Exclusão com e sem consultas & Itens com histórico são inativados; itens sem histórico são removidos & Parcial: tutor e pet com histórico preservados; pet sem consulta também permaneceu no banco e foi inativado (XFAIL) & RN09, RE01 \\
+CT05 & Exclusão com e sem consultas & Itens com histórico são inativados; itens sem histórico são removidos & Passou: tutor com consultas e todos os seus pets inativados, com ou sem consultas; tutor sem consultas e seus pets excluídos & RN09, RE01 \\
 CT06 & Agendar, reagendar e cancelar & Sem conflitos; cancelamento/reagendamento libera horário; passado/fora de expediente bloqueado & Passou: unicidade no banco, validações, sugestão e liberação verificadas & RF04, RN01, RN02, RN03, RN07, RNF03 \\
 CT07 & Prontuário e histórico & Veterinário responsável registra/consulta; atendente não acessa; alergias visíveis & Passou: gravação, histórico, rascunho e restrição por perfil verificados & RF05, RF07, RN05, RNF06, RNF08 \\
 CT08 & Busca e tela inicial & Busca por pet/tutor e resumo do dia/próximos 7 dias & Passou: busca por ambos os nomes e consultas exibidas no intervalo esperado & RF06, RF08 \\

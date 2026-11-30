@@ -1,5 +1,5 @@
-﻿============================= test session starts =============================
-platform win32 -- Python 3.15.0, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\debor\OneDrive\Documentos\vet-management-api\.venv\Scripts\python.exe
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\debor\AppData\Local\Programs\Python\Python311\python.exe
 cachedir: .pytest_cache
 rootdir: C:\Users\debor\OneDrive\Documentos\vet-management-api
 configfile: pytest.ini
@@ -23,7 +23,7 @@ tests/test_requirements.py::test_ct04_tutor_cpf_must_be_valid_and_unique PASSED 
 tests/test_requirements.py::test_ct04_pet_is_linked_to_one_tutor_and_can_be_edited PASSED [ 39%]
 tests/test_requirements.py::test_ct04_tutor_can_be_edited_without_changing_cpf PASSED [ 42%]
 tests/test_requirements.py::test_ct05_deleting_records_with_history_inactivates_and_preserves_them PASSED [ 44%]
-tests/test_requirements.py::test_ct05_deleting_tutor_removes_pets_without_history_only XFAIL [ 47%]
+tests/test_requirements.py::test_ct05_deleting_tutor_with_history_inactivates_tutor_and_all_pets PASSED [ 47%]
 tests/test_requirements.py::test_ct05_deleting_records_without_history_removes_tutor_and_pet PASSED [ 50%]
 tests/test_requirements.py::test_ct05_deleting_pet_preserves_or_removes_it_based_on_history PASSED [ 52%]
 tests/test_requirements.py::test_ct06_database_prevents_duplicate_vet_slots_but_allows_cancelled_slot PASSED [ 55%]
@@ -45,22 +45,4 @@ tests/test_requirements.py::test_permission_matrix_limits_write_forms_and_routes
 tests/test_requirements.py::test_ct09_occupied_slots_are_returned_separately_from_cancelled_slots PASSED [ 97%]
 tests/test_requirements.py::test_attendant_cannot_view_inactive_records_or_reactivate_them PASSED [100%]
 
-============================== warnings summary ===============================
-tests/test_requirements.py::test_ct07_expired_login_preserves_and_restores_record_draft
-  C:\Users\debor\OneDrive\Documentos\vet-management-api\app.py:142: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
-    agora = datetime.utcnow()
-
-tests/test_requirements.py::test_ct07_expired_login_preserves_and_restores_record_draft
-  C:\Users\debor\OneDrive\Documentos\vet-management-api\tests\test_requirements.py:627: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
-    assert timedelta(minutes=29) < draft.expira_em - datetime.utcnow() <= timedelta(
-
-tests/test_requirements.py::test_ct07_expired_login_preserves_and_restores_record_draft
-  C:\Users\debor\OneDrive\Documentos\vet-management-api\app.py:184: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
-    if rascunho and rascunho.expira_em > datetime.utcnow():
-
-tests/test_requirements.py::test_ct07_expired_login_preserves_and_restores_record_draft
-  C:\Users\debor\OneDrive\Documentos\vet-management-api\app.py:697: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
-    if rascunho and rascunho.expira_em > datetime.utcnow():
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-================= 37 passed, 1 xfailed, 4 warnings in 16.00s ==================
+============================= 38 passed in 14.87s =============================
